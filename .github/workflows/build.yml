@@ -1,0 +1,29 @@
+name: Build Windows EXE
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyInstaller
+        run: pip install pyinstaller
+
+      - name: Build the EXE
+        run: pyinstaller --onefile --windowed MyApp.py
+
+      - name: Save the EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: MyApp-exe
+          path: dist/MyApp.exe
